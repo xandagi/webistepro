@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | UrbanNest</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            navy: { light: '#1e293b', DEFAULT: '#0f172a', dark: '#020617' },
+            gold: { light: '#fcd34d', DEFAULT: '#d97706', dark: '#b45309' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Elegant Timeline */
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::after { content: ''; position: absolute; width: 2px; background: #d97706; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
+    .timeline-item { padding: 10px 40px; position: relative; width: 50%; }
+    .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background: #0f172a; border: 4px solid #d97706; top: 15px; border-radius: 50%; z-index: 1; }
+    .timeline-item.left { left: 0; }
+    .timeline-item.right { left: 50%; }
+    .timeline-item.right::after { left: -10px; }
+    @media (max-width: 768px) {
+      .timeline::after { left: 31px; }
+      .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+      .timeline-item.right { left: 0; }
+      .timeline-item.left::after, .timeline-item.right::after { left: 21px; }
+    }
+    
+    /* Flip Card */
+    .flip-card { background-color: transparent; width: 100%; height: 400px; perspective: 1000px; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; border-radius: 1rem; }
+    .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1rem; overflow: hidden; }
+    .flip-card-front img { width: 100%; height: 100%; object-fit: cover; }
+    .flip-card-back { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-navy dark:text-gray-100 transition-colors duration-300 font-sans overflow-x-hidden">
+
+  <header id="main-header" class="fixed w-full z-50 transition-all duration-300 top-0 bg-white/80 dark:bg-navy-dark/90 backdrop-blur-md shadow-lg py-4 text-gray-800 dark:text-gray-100">
+    <div class="container mx-auto px-6 h-12 flex justify-between items-center">
+      <div class="flex items-center gap-2 group cursor-pointer">
+        <i data-lucide="building-2" class="w-8 h-8 text-gold"></i>
+        <span class="text-2xl font-bold">UrbanNest</span>
+      </div>
+      <nav class="hidden md:flex gap-8 items-center font-medium">
+        <a href="index.html" class="hover:text-gold transition-colors" data-i18n="nav_home">Home</a>
+        <a href="properties.html" class="hover:text-gold transition-colors" data-i18n="nav_properties">Properties</a>
+        <a href="about.html" class="text-gold border-b-2 border-gold pb-1" data-i18n="nav_about">About Us</a>
+        <a href="contact.html" class="hover:text-gold transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+        <button id="lang-toggle" class="px-3 py-1 rounded-full border border-gray-400 dark:border-gray-500 hover:border-gold hover:text-gold transition-colors font-semibold text-sm">UR</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pt-32 pb-16 bg-navy-dark dark:bg-black text-white relative">
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80')] bg-cover opacity-20 bg-center"></div>
+    <div class="container mx-auto px-6 relative z-10 text-center" data-aos="fade-up">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="nav_about">About Us</h1>
+      <p class="text-gray-300">Redefining the standard of luxury real estate</p>
+    </div>
+  </section>
+
+  <!-- Story & Vision -->
+  <section class="py-24 bg-white dark:bg-navy relative overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-48 -mt-48 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 relative z-10">
+      <div class="w-full lg:w-1/2" data-aos="fade-right">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800" class="rounded-2xl shadow-2xl w-full" alt="Our Story" />
+          <div class="absolute -bottom-8 -right-8 bg-gold text-white p-8 rounded-2xl shadow-xl hidden md:block">
+            <h3 class="text-4xl font-bold">15+</h3>
+            <p class="font-medium">Years of Excellence</p>
+          </div>
+        </div>
+      </div>
+      <div class="w-full lg:w-1/2" data-aos="fade-left">
+        <h2 class="text-3xl font-bold mb-6 dark:text-white">Our Story</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-10 text-lg">
+          Founded in 2010, UrbanNest has grown to become the city's premier luxury real estate agency. Our deep understanding of the market and commitment to excellence has allowed us to connect thousands of clients with their dream homes.
+        </p>
+        <h2 class="text-3xl font-bold mb-6 dark:text-white">Mission & Vision</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg mb-8">
+          We aim to transform the real estate experience through transparency, innovation, and unparalleled customer service. Our vision is to be the global standard for luxury living.
+        </p>
+        <a href="properties.html" class="inline-block bg-gold hover:bg-gold-dark text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-gold/30 hover:-translate-y-1 transition-all">Explore Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-24 bg-gray-50 dark:bg-navy-dark">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Our Journey</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-gold to-gold-light rounded-full mx-auto"></div>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item left" data-aos="fade-up">
+          <div class="glass-card p-6 md:p-8">
+            <h3 class="text-2xl font-bold text-gold mb-2">2010</h3>
+            <h4 class="text-xl font-semibold mb-3 dark:text-white">Company Founded</h4>
+            <p class="text-gray-600 dark:text-gray-400">Started as a small boutique agency in Downtown, focusing on exclusive luxury penthouses.</p>
+          </div>
+        </div>
+        <div class="timeline-item right" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass-card p-6 md:p-8">
+            <h3 class="text-2xl font-bold text-gold mb-2">2015</h3>
+            <h4 class="text-xl font-semibold mb-3 dark:text-white">Market Expansion</h4>
+            <p class="text-gray-600 dark:text-gray-400">Opened 5 new branches across the city and launched our unparalleled commercial real estate portfolio.</p>
+          </div>
+        </div>
+        <div class="timeline-item left" data-aos="fade-up" data-aos-delay="200">
+          <div class="glass-card p-6 md:p-8">
+            <h3 class="text-2xl font-bold text-gold mb-2">2020</h3>
+            <h4 class="text-xl font-semibold mb-3 dark:text-white">Going Global</h4>
+            <p class="text-gray-600 dark:text-gray-400">Expanded operations to international luxury markets including London and New York.</p>
+          </div>
+        </div>
+        <div class="timeline-item right" data-aos="fade-up" data-aos-delay="300">
+          <div class="glass-card p-6 md:p-8">
+            <h3 class="text-2xl font-bold text-gold mb-2">2026</h3>
+            <h4 class="text-xl font-semibold mb-3 dark:text-white">Industry Leaders</h4>
+            <p class="text-gray-600 dark:text-gray-400">Recognized as the #1 Luxury Real Estate Agency worldwide by industry peers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-24 bg-white dark:bg-navy">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Meet Our Experts</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-gold to-gold-light rounded-full mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Agent 1 -->
+        <div class="flip-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="flip-card-inner">
+            <div class="flip-card-front shadow-xl">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600" alt="Michael">
+            </div>
+            <div class="flip-card-back glass-card dark:bg-navy-dark">
+              <h3 class="text-2xl font-bold mb-2">Michael Scott</h3>
+              <p class="text-gold font-medium mb-4 uppercase tracking-wider text-sm">Senior Director</p>
+              <p class="mb-8 text-center px-4">15+ years experience in luxury villas and exclusive penthouses across the Palm.</p>
+              <div class="flex gap-4">
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Agent 2 -->
+        <div class="flip-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="flip-card-inner">
+            <div class="flip-card-front shadow-xl">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600" alt="Sarah">
+            </div>
+            <div class="flip-card-back glass-card dark:bg-navy-dark">
+              <h3 class="text-2xl font-bold mb-2">Sarah Jenkins</h3>
+              <p class="text-gold font-medium mb-4 uppercase tracking-wider text-sm">Luxury Specialist</p>
+              <p class="mb-8 text-center px-4">Expert in beachfront properties and high-yield off-plan investments.</p>
+              <div class="flex gap-4">
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent 3 -->
+        <div class="flip-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="flip-card-inner">
+            <div class="flip-card-front shadow-xl">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600" alt="David">
+            </div>
+            <div class="flip-card-back glass-card dark:bg-navy-dark">
+              <h3 class="text-2xl font-bold mb-2">David Chen</h3>
+              <p class="text-gold font-medium mb-4 uppercase tracking-wider text-sm">Commercial Head</p>
+              <p class="mb-8 text-center px-4">Specializes in commercial towers and retail space acquisitions downtown.</p>
+              <div class="flex gap-4">
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="p-3 rounded-full bg-white dark:bg-navy-light shadow-md hover:text-gold transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Footer for internal pages -->
+  <footer class="bg-gray-900 dark:bg-black pt-10 pb-6 text-gray-400 border-t border-gray-800 text-center text-sm">
+    <div class="container mx-auto px-6">
+      <p>&copy; 2026 UrbanNest Real Estate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/translations.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    lucide.createIcons();
+    if(typeof AOS !== 'undefined') AOS.init();
+  </script>
+</body>
+</html>
